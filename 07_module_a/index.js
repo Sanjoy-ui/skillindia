@@ -2,6 +2,10 @@ import express from "express"
 import db from "./dbConfig.js"
 import bcrypt from "bcryptjs"
 import User from "./schema.js"
+import dotenv from "dotenv"
+dotenv.config({
+    path: "./.env"
+})
 
 
 
@@ -49,7 +53,7 @@ app.post("/api/users", async (req, res) => {
     }
 })
 
-app.listen(4000, () => {
+app.listen(process.env.PORT, () => {
     console.log(`server is running at http://localhost:4000`)
     db()
 })
